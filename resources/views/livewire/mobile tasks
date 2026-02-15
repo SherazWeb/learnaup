@@ -1,0 +1,52 @@
+<div class="block md:hidden bg-white rounded-lg shadow-lg shadow-gray-300 mb-8">
+                {{-- Toggle Button with Icon --}}
+                <button onclick="toggleTasks()"
+                    class="w-full relative bg-blue-500 text-white p-2 rounded-lg font-semibold hover:bg-blue-600 focus:outline-none flex justify-between items-center">
+                    <span id="toggleButtonText">Show Tasks</span>
+                    {{-- Icon for showing/hiding --}}
+                    <svg id="toggleIcon" class="w-5 h-5 ml-2 transform transition-transform duration-300" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+
+                {{-- Tasks Section --}}
+                <div id="mobileTasks"
+                    class="hidden mt-4 bg-white rounded-lg shadow-lg shadow-gray-300 max-h-60 overflow-y-auto">
+                    <div class="text-gray-800">
+
+                        {{-- Tasks --}}
+                        <div class="py-4">
+                            @foreach ($tasks as $task)
+                                <div
+                                    class="flex justify-around bg-white shadow-md border border-gray-200 hover:bg-gray-100 mb-4" :key="{{ $task->id }}">
+                                    <div
+                                        class="flex flex-col justify-center space-y-1 w-full px-5 py-3 transition duration-150 ease-in-out">
+                                        <h3 class="text-base font-bold text-gray-800">{{ $task->name }}</h3>
+                                        <span class="text-sm text-gray-500">Time Due: {{ $task->time }}</span>
+                                    </div>
+                                    {{-- Task buttons --}}
+                                    <div class="flex space-x-2">
+                                        <button class="text-green-500 hover:text-green-700"
+                                            wire:click="completeTask('{{ $task->id }}')">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="text-red-500 hover:text-red-700"
+                                            wire:click="cancelTask('{{ $task->id }}')">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>

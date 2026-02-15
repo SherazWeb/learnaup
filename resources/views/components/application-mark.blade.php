@@ -1,0 +1,1 @@
+<img src="/images/logo-orig2.png" alt="Logo" class="h-6 rounded w-36">
