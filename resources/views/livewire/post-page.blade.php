@@ -19,7 +19,7 @@
 
     {{-- Post Image --}}
     <div class="mb-6 overflow-hidden rounded-lg shadow-lg">
-        <img src="{{ asset('uploads/' . $post->thumbnail) }}" alt="Post Thumbnail" class="w-full h-72 object-cover transition-transform duration-500 ease-in-out hover:scale-105">
+        <img src="{{ asset('uploads/' . $post->media) }}" alt="Post Thumbnail" class="w-full h-72 object-cover transition-transform duration-500 ease-in-out hover:scale-105">
     </div>
 
     {{-- Post Content --}}
@@ -40,7 +40,7 @@
 
         {{-- Post Content --}}
         <div class="text-lg leading-relaxed text-slate-700 mb-8 px-4 py-2">
-            {!! $post->contents !!}
+            {!! $post->content !!}
         </div>
     </div>
 

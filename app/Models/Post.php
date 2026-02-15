@@ -10,10 +10,10 @@ class Post extends Model
 {
     use HasFactory;
     use SoftDeletes;
-    
+
     protected $casts = [
-    'published_at' => 'datetime',
-];
+        'published_at' => 'datetime',
+    ];
 
     public function author()
     {

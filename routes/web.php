@@ -24,7 +24,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', Home::class)->name('home')->middleware(['auth', 'verified']);
-Route::get('/books', Books::class)->name('home')->middleware(['auth', 'verified']);
+Route::get('/books', Books::class)->name('books')->middleware(['auth', 'verified']);
 
 Route::get('/quiz', QuizPage::class)->middleware(['auth', 'verified', 'techProfile']);
 Route::get('/quiz/attempt/{quiz}', QuizAttempt::class)->name('quiz.attempt');
@@ -48,7 +48,10 @@ Route::post('/quiz/save-progress', function (Request $request) {
 })->name('quiz.save-progress');
 
 Route::get('/posts/create', CreatePost::class)->middleware(['auth', 'verified', 'techProfile']);
-Route::get('/posts/{post:slug}', PostPage::class)->name('posts.show')->middleware('auth');
+Route::get('/posts/{post}', PostPage::class)
+    ->name('posts.show')
+    ->middleware('auth');
+
 Route::get('posts/edit-post/{post}', EditPost::class)->name('edit-post')->middleware(['auth', 'verified', 'techProfile']);
 
 Route::get('/categories/{slug}', CategoryPosts::class)->name('category.filter')->middleware(['auth', 'verified', 'techProfile']);

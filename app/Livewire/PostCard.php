@@ -19,21 +19,32 @@ class PostCard extends Component
     {
         $this->validate();
 
-        $comment = Comment::create([
+        Comment::create([
             'post_id' => $this->post->id,
             'user_id' => Auth::id(),
             'body' => $this->commentText,
         ]);
 
-        // Award points for commenting
-        awardPoints(Auth::user(), 3, 'comment', 'Commented on a post');
+        // Optional: award points
+        if (function_exists('awardPoints')) {
+            awardPoints(Auth::user(), 3, 'comment', 'Commented on a post');
+        }
 
         $this->commentText = '';
 
-        // Refresh post comments instantly
         $this->post->load('comments.user');
     }
 
+    public function deletePost()
+    {
+        if (Auth::id() !== $this->post->user_id) {
+            abort(403);
+        }
+
+        $this->post->delete();
+
+        return redirect()->route('home');
+    }
 
     public function render()
     {

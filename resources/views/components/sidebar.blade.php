@@ -102,7 +102,7 @@
             </x-menu-item>
         @endorganizer
 
-        <x-menu-item href="/books" :active="request()->is('books')" wire:navigate>
+        {{-- <x-menu-item href="/books" :active="request()->is('books')" wire:navigate>
             <!-- Book Icon -->
             <svg xmlns="http://www.w3.org/2000/svg" class="inline-block h-5 w-5 mr-2 align-middle" viewBox="0 0 448 512"
                 >
@@ -110,7 +110,7 @@
                     d="M96 0C60.7 0 32 28.7 32 64L32 448c0 35.3 28.7 64 64 64l320 0 0-48-320 0c-8.8 0-16-7.2-16-16l0-16 336 0c13.3 0 24-10.7 24-24L440 24c0-13.3-10.7-24-24-24L96 0zM368 352L80 352l0-288 288 0 0 288z" />
             </svg>
             <span>Books</span>
-        </x-menu-item>
+        </x-menu-item> --}}
 
 
         <x-menu-item href="/session" :active="request()->is('/session') ?? false" wire:navigate>

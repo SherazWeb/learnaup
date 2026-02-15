@@ -1,6 +1,29 @@
-@props(['post'])
-
 <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow mb-6 overflow-hidden">
+
+    {{-- Author Controls --}}
+    @auth
+        @if(auth()->id() === $post->user_id)
+            <div class="flex justify-end gap-2 px-4 pt-4">
+                
+                {{-- Edit Button --}}
+                <a href="{{ route('edit-post', ['post' => $post]) }}"
+                   class="text-xs px-3 py-1 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition">
+                    Edit
+                </a>
+
+                {{-- Delete Button --}}
+                <button 
+                    wire:click="deletePost"
+                    onclick="confirm('Are you sure you want to delete this post?') || event.stopImmediatePropagation()"
+                    class="text-xs px-3 py-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition">
+                    Delete
+                </button>
+
+            </div>
+        @endif
+    @endauth
+
+
     {{-- Header --}}
     <div class="flex items-center justify-between px-4 pt-4">
         <div class="flex items-center gap-3">
@@ -30,8 +53,10 @@
         </a>
     </div>
 
+
     {{-- Content --}}
     <div class="px-4 pt-3 pb-4">
+
         {{-- Title --}}
         <h2 class="text-base font-bold text-gray-900 mb-2 leading-snug">
             {{ $post->title }}
@@ -48,7 +73,8 @@
             </div>
         @endif
 
-        {{-- Excerpt --}}
+
+        {{-- Excerpt Logic --}}
         @php
             $plainTextContent = strip_tags($post->content);
             $contentLength = strlen($plainTextContent);
@@ -56,24 +82,29 @@
         @endphp
 
         <div class="text-sm text-gray-700 leading-relaxed">
+
             @if ($isLongContent)
+
                 <div>
-                    {{ Str::limit($plainTextContent, 200) }}
+                    {{ \Illuminate\Support\Str::limit($plainTextContent, 200) }}
                 </div>
+
                 <div class="mt-3">
                     <a 
-                        href="{{ route('posts.show', $post->slug) }}" 
+                        href="{{ route('posts.show', $post) }}" 
                         class="inline-block px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold rounded-xl transition"
                     >
                         View Full Post
                     </a>
                 </div>
+
             @else
+
                 <div x-data="{ expanded: false }">
                     <div
                         x-html="expanded
                             ? @js($post->content)
-                            : @js(Str::limit(strip_tags($post->content), 350))"
+                            : @js(\Illuminate\Support\Str::limit(strip_tags($post->content), 350))"
                     ></div>
 
                     @if (strlen(strip_tags($post->content)) > 350)
@@ -86,9 +117,11 @@
                         </button>
                     @endif
                 </div>
+
             @endif
         </div>
     </div>
+
 
     {{-- Comments --}}
     <div x-data="{ open: false }" class="border-t">
@@ -111,7 +144,7 @@
         </button>
 
         <div x-show="open" x-transition class="px-4 pb-4">
-            {{-- Comment Input --}}
+
             @auth
                 <form wire:submit.prevent="addComment" class="flex gap-2 mb-4">
                     <input
@@ -130,7 +163,6 @@
                 </form>
             @endauth
 
-            {{-- Comments List with Scroll --}}
             <div class="space-y-3 max-h-64 overflow-y-auto pr-2">
                 @forelse ($post->comments as $comment)
                     <div class="flex items-start gap-2">
@@ -157,4 +189,5 @@
             </div>
         </div>
     </div>
+
 </article>
