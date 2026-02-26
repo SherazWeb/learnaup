@@ -52,6 +52,8 @@ class QuizAttempt extends Component
 
             $this->quizCompleted = true;
 
+            dd('done');
+
             // Dispatch event for any post-completion logic
             $this->dispatch('quiz-finished', [
                 'score' => $score,

@@ -41,9 +41,7 @@
         if(window.innerWidth >= 1024) {
             if(this.sidebar) {
                 this.mainsMLStatus = true
-                console.log(this.mainsMLStatus)
             }else{
-                console.log(this.mainsMLStatus)
                 this.mainsMLStatus = false
             }
         }

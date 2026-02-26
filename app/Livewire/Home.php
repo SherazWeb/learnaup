@@ -7,19 +7,26 @@ use App\Models\Query;
 use App\Models\Task;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Carbon\Carbon;
 
 class Home extends Component
 {
     use WithPagination;
 
-    public $perPage = 9; // Load 5 posts initially
-    public $search = ''; // New search property
+    public $perPage = 9;
+    public $search = '';
+
+    public function mount()
+    {
+        // Run overdue check only once when component loads
+        $this->checkOverdueTasks();
+    }
 
     public function loadMore()
     {
-        $this->perPage += 5; // Increase posts count on load more
+        $this->perPage += 5;
     }
-    
+
     public function completeTask(Task $task)
     {
         $task->update([
@@ -34,23 +41,66 @@ class Home extends Component
         ]);
     }
 
+    /**
+     * Check overdue tasks:
+     * - Deduct points
+     * - Cancel the task
+     */
+    private function checkOverdueTasks()
+    {
+        $user = auth()->user();
+
+        if (!$user) return;
+
+        $tasks = Task::where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->get();
+
+        foreach ($tasks as $task) {
+
+            // Properly combine date + time
+            $dueDateTime = Carbon::parse($task->date_due)
+                ->setTimeFromTimeString($task->time_due);
+
+            if (now()->gt($dueDateTime)) {
+
+                awardPoints(
+                    $user,
+                    -5,
+                    'task_overdue',
+                    "Penalty for overdue task: {$task->task_name}"
+                );
+
+                $task->update([
+                    'status' => 'cancelled',
+                ]);
+            }
+        }
+    }
+
     public function render()
     {
-        // Get posts with filtering based on the search query
         $posts = Post::latest()
             ->with('author')
-            ->where('title', 'like', '%' . $this->search . '%') // Add search filtering here
-            ->orWhere('content', 'like', '%' . $this->search . '%') // Optionally, search by content
+            ->where(function ($query) {
+                $query->where('title', 'like', '%' . $this->search . '%')
+                      ->orWhere('content', 'like', '%' . $this->search . '%');
+            })
             ->limit($this->perPage)
             ->get();
 
         return view('livewire.home', [
             "posts" => $posts,
-            "tasks" => Task::where('status', 'pending')
-                ->where('user_id', auth()->id())
+
+            // Only pending tasks are shown
+            "tasks" => Task::where('user_id', auth()->id())
+                ->where('status', 'pending')
                 ->get(),
-            "recentQueries" => Query::latest()->withCount('answers')->take(3)->get(),
+
+            "recentQueries" => Query::latest()
+                ->withCount('answers')
+                ->take(3)
+                ->get(),
         ]);
     }
 }
-

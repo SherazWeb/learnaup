@@ -100,21 +100,14 @@
                                                                               x-text="totalQuestions * 1000"></span>
                             points
                         </div>
-                        <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
-                            <div
-                                class="bg-gradient-to-r from-green-400 to-blue-500 h-3 rounded-full transition-all duration-1000 ease-out"
-                                :style="width: ${Math.max(5, (score / (totalQuestions * 1000)) * 100)}%"></div>
-                        </div>
-                        <div class="text-xs text-gray-500 font-medium"><span
-                                x-text="Math.round((score / (totalQuestions * 1000)) * 100)"></span>% Success Rate
-                        </div>
+                        
                     </div> <!-- Redirect Countdown -->
                     <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 max-w-md mx-auto mb-6"><p
                             class="text-blue-700 font-medium text-sm"> Redirecting to home in <span
                                 class="font-bold text-blue-800" x-text="redirectCountdown"></span> seconds... </p></div>
                     <!-- Removed Try Again button, only keep Back to Quizzes -->
                     <div class="flex justify-center">
-                        <button onclick="window.location.href='/quizzes'"
+                        <button onclick="window.location.href='/quiz'"
                                 class="bg-gray-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-gray-600 transition-colors duration-200 text-sm">
                             Back to Quizzes
                         </button>

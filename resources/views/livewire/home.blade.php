@@ -49,7 +49,7 @@
         <div
             class="h-screen bg-white rounded-lg shadow-lg shadow-gray-300 md:w-[40%] md:top-20 md:right-0 md:sticky hidden md:block">
             <div class="text-gray-800">
-                <h1 class="font-semibold text-center md:text-xl mt-3">Today's Tasks</h1>
+                <h1 class="font-semibold text-center md:text-xl mt-3">Daily Tasks</h1>
 
                 {{-- Tasks --}}
                 <div class="py-4">
